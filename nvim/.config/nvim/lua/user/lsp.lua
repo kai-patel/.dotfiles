@@ -19,10 +19,6 @@ if file_exists("start_lsp.sh") then
 else
     clangd_opts = {
         filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
-        on_attach = function(_, _)
-            -- require("clangd_extensions.inlay_hints").setup_autocmd()
-            -- require("clangd_extensions.inlay_hints").set_inlay_hints()
-        end
     }
 end
 
@@ -74,6 +70,7 @@ local lsp_opts = {
         -- hls = { filetypes = { 'haskell', 'lhaskell', 'cabal' } },
         tinymist = { settings = { formatterMode = "typstyle", exportPdf = "onType", semanticTokens = true } },
         jqls = {},
+        ocamllsp = {},
     }
 }
 

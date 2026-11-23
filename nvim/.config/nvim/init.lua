@@ -65,6 +65,7 @@ vim.opt.ttimeoutlen = 50
 vim.keymap.set("n", "<leader>w", ":w !clip.exe<CR>", { silent = true })
 vim.keymap.set("v", "<leader>w", ":'<,'>w !clip.exe<CR>", { silent = true })
 vim.lsp.set_log_level("ERROR")
+vim.opt.rtp:append("/home/kai/.opam/default/share/ocp-indent/vim")
 
 require("config.lazy")
 require("user.telescope")
