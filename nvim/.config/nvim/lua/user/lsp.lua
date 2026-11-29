@@ -61,18 +61,40 @@ local lsp_opts = {
         -- texlab = {},
         biome = { cmd = { "bunx", "@biomejs/biome", "lsp-proxy" }, workspace_required = false },
         ts_ls = { cmd = { "bunx", "typescript-language-server", "--stdio" } },
-        tailwindcss = { cmd = { "bunx", "tailwindcss/language-server" } },
+        tailwindcss = { cmd = { "bunx", "@tailwindcss/language-server" } },
         powershell_es = {
             bundle_path = "C:/Users/kpatel/Documents/PowerShellEditorServices/",
             shell = "/mnt/c/Users/kpatel/Downloads/PowerShell-7.5.3-win-x64/pwsh.exe",
         },
         dotls = { cmd = { "bunx", "dot-language-server", "--stdio" } },
-        -- hls = { filetypes = { 'haskell', 'lhaskell', 'cabal' } },
         tinymist = { settings = { formatterMode = "typstyle", exportPdf = "onType", semanticTokens = true } },
         jqls = {},
+        lemminx = { cmd = { "java", "-jar", "~/opt/lemminx/org.eclipse.lemminx/target/org.eclipse.lemminx-uber.jar" } },
+        jdtls = {},
+        clojure_lsp = {},
+        hls = {
+            filetypes = { 'haskell', 'lhaskell', 'cabal' },
+            settings = {
+                haskell = {
+                    cabalFormattingProvider = "cabal-gild",
+                    plugin = { importLens = { globalOn = false } }
+                },
+            },
+            on_attach = function(client, _)
+                vim.lsp.inlay_hint.enable(false, { client_id = client })
+            end
+        },
         ocamllsp = {},
+        elmls = { cmd = { "bunx", "elm-language-server" } },
+        csharp_ls = {}
     }
 }
+
+
+vim.lsp.inlay_hint.enable();
+vim.lsp.codelens.enable();
+vim.lsp.linked_editing_range.enable();
+vim.lsp.inline_completion.enable();
 
 for server, config in pairs(lsp_opts.servers) do
     config.capabilities = require("blink.cmp").get_lsp_capabilities(config.capabilities)
@@ -102,4 +124,3 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', '<leader>s', ":ClangdSwitchSourceHeader<cr>")
     end,
 })
-vim.lsp.inlay_hint.enable(true)
