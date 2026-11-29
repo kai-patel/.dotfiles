@@ -84,8 +84,8 @@ local lsp_opts = {
                     plugin = { importLens = { globalOn = false } }
                 },
             },
-            on_attach = function(_, _)
-                vim.lsp.inlay_hint.enable(false)
+            on_attach = function(client, _)
+                vim.lsp.inlay_hint.enable(false, { client_id = client })
             end
         },
         ocamllsp = {},
@@ -93,6 +93,12 @@ local lsp_opts = {
         csharp_ls = {}
     }
 }
+
+
+vim.lsp.inlay_hint.enable();
+vim.lsp.codelens.enable();
+vim.lsp.linked_editing_range.enable();
+vim.lsp.inline_completion.enable();
 
 for server, config in pairs(lsp_opts.servers) do
     config.capabilities = require("blink.cmp").get_lsp_capabilities(config.capabilities)
