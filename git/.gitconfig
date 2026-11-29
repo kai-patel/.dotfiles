@@ -1,3 +1,6 @@
+[include]
+    path = "~/.gituser"
+
 [column]
     ui = auto
 
@@ -9,10 +12,6 @@
 
 [tag]
     sort = version:refname
-
-[user]
-    email = 00kaipatel@gmail.com
-    name = Kai Patel
 
 [merge]
     tool = nvimdiff

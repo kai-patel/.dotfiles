@@ -80,11 +80,17 @@ local lsp_opts = {
             filetypes = { 'haskell', 'lhaskell', 'cabal' },
             settings = {
                 haskell = {
+                    cabalFormattingProvider = "cabal-gild",
                     plugin = { importLens = { globalOn = false } }
                 },
-            }
+            },
+            on_attach = function(_, _)
+                vim.lsp.inlay_hint.enable(false)
+            end
         },
         ocamllsp = {},
+        elmls = { cmd = { "bunx", "elm-language-server" } },
+        csharp_ls = {}
     }
 }
 
@@ -114,6 +120,5 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.lsp.buf.format { async = true, filter = function(client) return client.name ~= "ts_ls" end }
         end, opts)
         vim.keymap.set('n', '<leader>s', ":ClangdSwitchSourceHeader<cr>")
-        vim.lsp.inlay_hint.enable(vim.bo.filetype ~= "cabal" and vim.bo.filetype ~= "haskell")
     end,
 })
