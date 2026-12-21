@@ -36,7 +36,7 @@ local lsp_opts = {
         yamlls = { cmd = { "bunx", "yaml-language-server", "--stdio" } },
         neocmake = {},
         ruff = {},
-        pyright = {
+        basedpyright = {
             settings = {
                 pyright = {
                     disableOrganizeImports = true,
@@ -89,8 +89,9 @@ local lsp_opts = {
             end
         },
         ocamllsp = {},
-        elmls = { cmd = { "bunx", "elm-language-server" } },
-        csharp_ls = {}
+        elmls = {},
+        csharp_ls = {},
+        purescriptls = {},
     }
 }
 

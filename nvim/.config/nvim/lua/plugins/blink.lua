@@ -1,6 +1,6 @@
 return {
     "Saghen/blink.cmp",
-    tag = "v1.3.1",
+    tag = "v1.10.2",
     opts = {
         -- 'default' for mappings similar to built-in completion
         -- 'super-tab' for mappings similar to vscode (tab to accept, arrow keys to navigate)
