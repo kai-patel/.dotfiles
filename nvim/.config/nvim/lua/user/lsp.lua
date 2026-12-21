@@ -33,16 +33,16 @@ local lsp_opts = {
         neocmake = {},
         ruff = {},
         basedpyright = {
-            -- settings = {
-            --     pyright = {
-            --         disableOrganizeImports = true,
-            --     },
-            --     python = {
-            --         analysis = {
-            --             ignore = { '*' },
-            --         }
-            --     }
-            -- }
+            settings = {
+                pyright = {
+                    disableOrganizeImports = true,
+                },
+                python = {
+                    analysis = {
+                        ignore = { '*' },
+                    }
+                }
+            }
         },
         gopls = {
             settings = {
@@ -85,9 +85,10 @@ local lsp_opts = {
             end
         },
         ocamllsp = {},
-        elmls = { cmd = { "bunx", "elm-language-server" } },
+        elmls = {},
         csharp_ls = {},
         roc_ls = { cmd = { "roc", "experimental-lsp" }},
+        purescriptls = {},
     }
 }
 
